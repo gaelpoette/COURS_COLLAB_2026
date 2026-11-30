@@ -39,7 +39,8 @@ if (nreac != nsigr):
 # Définition et lecture de la liste des compositions des réactions
 compos=[]
 reactants_of_reaction=[]
-lecture_reactions(compos,list_reac,reactants_of_reaction)
+
+list_of_species,reactants_of_reaction,h,nu = lecture_reactions(list_reac)
 
 print("liste des especes")
 print(compos)
@@ -54,44 +55,6 @@ for c in compos:
 print("conditions initiales des espèces")
 print(eta)
 
-h = {}
-nu = {}
-for i in range(nreac):
-    print("\n num de reaction = "+str(i)+"")
-    reac = list_reac[i]
-    reactants_of_reaction = reac.split(' ')
-    print(reactants_of_reaction)
-    # Récupération du vecteur des reactifs
-    print("type de reaction: "+list_type[i]+"")
-
-    isnum = 0
-    if list_type[i] == "binaire":
-          h[i] = [reactants_of_reaction[0], reactants_of_reaction[1]]
-    elif list_type[i] == "desintegration":
-          h[i] = [reactants_of_reaction[0]]
-    else:
-          print("type de reaction non reconnue")
-          exit(2)
-
-    # Récuperation des vecteurs de coefficients stoechiométriques pour chaque reactions
-    nu[i] = {}
-    # Print compos
-    for cg in compos:
-        nu[i][cg] = 0.
-        num = 0
-        for c in reactants_of_reaction:
-          isnum = 0
-          if list_type[i] == "binaire":
-              isnum = (num == 0 or num == 1)
-          if list_type[i] == "desintegration":
-              isnum = (num == 0)
-          if c == cg and (isnum): # Réactions à 2 réactifs
-              nu[i][cg] += -1.
-          if c == cg and (not isnum): # Réactions à 2 réactifs
-              nu[i][cg] +=  1.
-          else:
-              nu[i][cg] +=  0.
-          num+=1
 print("\nles listes de réactifs (h) pour chaque reaction")
 print(h)
 print("les coefficients stoechiométriques (nu) pour chaque reaction")
