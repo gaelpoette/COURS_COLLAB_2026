@@ -36,18 +36,18 @@ if (nreac != nsigr):
   print("ATTENTION! LES LISTES DOIVENT AVOIR LA MEME TAILLE!")
   exit(1)
 
-# Définition et lecture de la liste des compositions des réactions
-compos=[]
+# Définition et lecture de la liste des list_of_speciesitions des réactions
+list_of_species=[]
 reactants_of_reaction=[]
 
 list_of_species,reactants_of_reaction,h,nu = lecture_reactions(list_reac)
 
 print("liste des especes")
-print(compos)
+print(list_of_species)
 
 # Conditions initiales en eta codée en dur pour l'instant
 eta={}
-for c in compos:
+for c in list_of_species:
     eta[c]=0.
     if c=="Ar" or c=="e^-" or c=='A':
       eta[c] = 1. * vol
@@ -56,9 +56,9 @@ print("conditions initiales des espèces")
 print(eta)
 
 # Solutions analytiques en eta dans le cas A -> B + C
-ini_A = eta[compos[0]]
-ini_B = eta[compos[1]]
-ini_C = eta[compos[2]]
+ini_A = eta[list_of_species[0]]
+ini_B = eta[list_of_species[1]]
+ini_C = eta[list_of_species[2]]
 
 eta_A = [ini_A]
 eta_B = [ini_B]
@@ -73,20 +73,20 @@ PMC = []
 for _ in range(Nmc):
     w=1. / Nmc
     eta_nmc = {}
-    for c in compos:
+    for c in list_of_species:
         eta_nmc[c] = eta[c]
     pmc = {"weight" : w, "densities" : eta_nmc}
     PMC.append(pmc)
 
 # Entête du fichier
 cmd = "\n"+"#temps"+" "
-for c in compos:
+for c in list_of_species:
  cmd += str(c)+" "
 
 it = 0
 tps = 0.
 cmd += "\n"+str(tps)+" "
-for c in compos:
+for c in list_of_species:
  cmd += str(eta[c]/vol)+" "
 
 print("\n début du calcul")
@@ -103,7 +103,7 @@ while tps < temps_final:
   dt = temps[it+1]-temps[it]
 
   # Initialisation du tableau de tallies
-  for c in compos:
+  for c in list_of_species:
       eta[c] = 0.
 
   for pmc in PMC:
@@ -138,7 +138,7 @@ while tps < temps_final:
         if tps_cur > dt:
             # Census
             tps_cur = dt
-            for c in compos:
+            for c in list_of_species:
                 eta[c] += pmc["densities"][c] * pmc["weight"]
 
         else:
@@ -162,12 +162,12 @@ while tps < temps_final:
                     reac = i
                     break
 
-            for c in compos:
+            for c in list_of_species:
                 pmc["densities"][c] += nu[reac][c]
 
   tps += dt
   cmdt = ""+str(tps)+" "
-  for c in compos:
+  for c in list_of_species:
    cmdt += str(eta[c] / vol)+" "
   cmd += "\n"+cmdt
 
@@ -184,7 +184,7 @@ if os.path.exists("ref.txt"):
 title = os.path.basename(os.path.abspath(""))
 data = np.loadtxt("rez.txt")
 j = 0
-for c in compos:
+for c in list_of_species:
     plt.plot(data[:,0], data[:,j+1], label=c)
     if os.path.exists("ref.txt"):
         plt.plot(data_ref[:,0], data_ref[:,j+1], label=c+"_ref")
@@ -200,10 +200,10 @@ plt.show()
 
 # cmd_gnu = "set sty da l;set grid; set xl 'time'; set yl 'densities of the species'; plot "
 # i = 3
-# cmd_gnu += "'rez.txt' lt 1 w lp  t '"+str(compos[0])+"'"
-# for c in compos:
-#    if (c!=compos[0]):
-#      cmd_gnu +=",'' u 1:"+str(i)+" lt "+str(i)+" w lp t '"+str(compos[i-2])+"'"
+# cmd_gnu += "'rez.txt' lt 1 w lp  t '"+str(list_of_species[0])+"'"
+# for c in list_of_species:
+#    if (c!=list_of_species[0]):
+#      cmd_gnu +=",'' u 1:"+str(i)+" lt "+str(i)+" w lp t '"+str(list_of_species[i-2])+"'"
 #      i +=1
 
 # cmd_gnu += ";pause -1"
