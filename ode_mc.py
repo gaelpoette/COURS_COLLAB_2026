@@ -15,6 +15,9 @@ from fonctions import *
 # importation des paramètres
 from param import *
 
+nreac = len(list_reac)
+nsigr = len(list_sigr)
+
 
 # On fixe la graine 
 random.seed(7)
