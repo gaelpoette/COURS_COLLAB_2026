@@ -1,6 +1,5 @@
 #!/usr/bin/python
 # -*- coding: iso-8859-1 -*-
-from math import *
 
 def lecture_reactions(compos,list_reac,compos_reac):
     for i in range(len(list_reac)): 
@@ -19,13 +18,13 @@ def conditions_initiales_eta(compos,eta,vol):
     print("conditions initiales des espèces")
     print(eta)
 
-def sol_analytique_unaire(t, eta_A0, sigma_0, V1) :     # Solution analytique dans le cas A -> B + C, au temps t
+def sol_analytique_unaire(t, eta_A0, eta_B0, eta_C0, sigma_0, V1) :     # Solution analytique dans le cas A -> B + C, au temps t
     eta_A = 0.0
     eta_B = 0.0
     eta_C = 0.0
 
     eta_A = eta_A0 * exp(-(sigma_0/V1) * t)
-    eta_B = - eta_A0 * exp(-(sigma_0/V1) * t)
-    eta_C = - eta_A0 * exp(-(sigma_0/V1) * t)
+    eta_B = eta_A0 * (1.0 - exp(-(sigma_0/V1) * t)) + eta_B0
+    eta_C = eta_A0 * (1.0 - exp(-(sigma_0/V1) * t)) + eta_C0
 
     return eta_A, eta_B, eta_C
