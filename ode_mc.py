@@ -184,7 +184,7 @@ j = 0
 for c in compos:
     plt.plot(data[:,0], data[:,j+1], label=c)
     if os.path.exists("ref.txt"):
-        plt.plot(data_ref[:,0], data_ref[:,j+1], label=c+"_ref")
+        plt.plot(data_ref[:,0], data_ref[:,j+1], 'o', label=c+"_ref")
     j = j+1
 
 plt.title(title)
