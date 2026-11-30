@@ -120,8 +120,8 @@ while tps < temps_final:
           sig = 0.
           for i in range(len(list_reac)):
               prod = 1.
-              for H in h[i]:
-                  prod *= pmc["densities"][H]
+              for indice_h in h[i]:
+                  prod *= pmc["densities"][indice_h]
 
               exposant = 1
               if list_type[i] == "unaire":
@@ -153,8 +153,8 @@ while tps < temps_final:
               proba = 0.
               for i in range(len(list_reac)-1):
                   prod = 1.
-                  for H in h[i]:
-                      prod *= pmc["densities"][H]
+                  for indice_h in h[i]:
+                      prod *= pmc["densities"][indice_h]
 
                   exposant = 1
                   if list_type[i] == "unaire":
