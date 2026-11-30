@@ -13,7 +13,7 @@ import numpy as np
 from fonctions import *
 
 # importation des paramètres
-from param import *
+from fich_cas_test.param import *
 
 nreac = len(list_reac)
 nsigr = len(list_sigr)
@@ -41,18 +41,9 @@ compos=[]
 reactants_of_reaction=[]
 lecture_reactions(compos,list_reac,reactants_of_reaction)
 
-print("liste des especes")
-print(compos)
-
 #"conditions initiales en eta codée en dur pour l'instant
 eta={}
-for c in compos:
-    eta[c]=0.
-    if c=="Ar" or c=="e^-":
-      eta[c] = 1. * vol
-	
-print("conditions initiales des espèces")
-print(eta)
+conditions_initiales_eta(compos,eta,vol)
 
 h={}
 nu={}
