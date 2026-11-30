@@ -36,62 +36,35 @@ if (not(len(list_reac)==len(list_sigr))):
   print("ATTENTION! LA LISTE DES REACTIFS DOIT AVOIR LA MEME TAILLE QUE LA LISTE DES CONSTANTES!")
   exit(1)
 
-# Définition et lecture de la liste des compositions des réactions
-compos=[]
+# Définition et lecture de la liste des list_of_speciesitions des réactions
+list_of_species=[]
 reactants_of_reaction=[]
-lecture_reactions(compos,list_reac,reactants_of_reaction)
+
+list_of_species,reactants_of_reaction,h,nu = lecture_reactions(list_reac)
 
 print("liste des especes")
-print(compos)
+print(list_of_species)
 
 # Conditions initiales en eta codée en dur pour l'instant
 eta={}
-for c in compos:
+for c in list_of_species:
     eta[c]=0.
-    if c=="Ar" or c=="e^-":
+    if c=="Ar" or c=="e^-" or c=='A':
       eta[c] = 1. * vol
+conditions_initiales_eta(list_of_species,eta,vol)
 	
 print("conditions initiales des espèces")
 print(eta)
 
-h = {}
-nu = {}
-for i in range(nreac):
-    print("\n num de reaction = "+str(i)+"")
-    reac = list_reac[i]
-    reactants_of_reaction = reac.split(' ')
-    print(reactants_of_reaction)
-    # Récupération du vecteur des reactifs
-    print("type de reaction: "+list_type[i]+"")
+# Solutions analytiques en eta dans le cas A -> B + C
+ini_A = eta[list_of_species[0]]
+ini_B = eta[list_of_species[1]]
+ini_C = eta[list_of_species[2]]
 
-    isnum = 0
-    if list_type[i] == "binaire":
-          h[i] = [reactants_of_reaction[0], reactants_of_reaction[1]]
-    elif list_type[i] == "desintegration":
-          h[i] = [reactants_of_reaction[0]]
-    else:
-          print("type de reaction non reconnue")
-          exit(2)
+eta_A = [ini_A]
+eta_B = [ini_B]
+eta_C = [ini_C]
 
-    # Récuperation des vecteurs de coefficients stoechiométriques pour chaque reactions
-    nu[i] = {}
-    # Print compos
-    for cg in compos:
-        nu[i][cg] = 0.
-        num = 0
-        for c in reactants_of_reaction:
-          isnum = 0
-          if list_type[i] == "binaire":
-              isnum = (num == 0 or num == 1)
-          if list_type[i] == "desintegration":
-              isnum = (num == 0)
-          if c == cg and (isnum): # Réactions à 2 réactifs
-              nu[i][cg] += -1.
-          if c == cg and (not isnum): # Réactions à 2 réactifs
-              nu[i][cg] +=  1.
-          else:
-              nu[i][cg] +=  0.
-          num+=1
 print("\nles listes de réactifs (h) pour chaque reaction")
 print(h)
 print("les coefficients stoechiométriques (nu) pour chaque reaction")
@@ -101,30 +74,37 @@ PMC = []
 for _ in range(Nmc):
     w=1. / Nmc
     eta_nmc = {}
-    for c in compos:
+    for c in list_of_species:
         eta_nmc[c] = eta[c]
     pmc = {"weight" : w, "densities" : eta_nmc}
     PMC.append(pmc)
 
 # Entête du fichier
 cmd = "\n"+"#temps"+" "
-for c in compos:
+for c in list_of_species:
  cmd += str(c)+" "
 
 it = 0
 tps = 0.
 cmd += "\n"+str(tps)+" "
-for c in compos:
+for c in list_of_species:
  cmd += str(eta[c]/vol)+" "
 
 print("\n début du calcul")
 
 while tps < temps_final:
 
+  # Solution analytique dans le cas A -> B + C
+  if ( tps >= 1.0 ) :
+    etaA, etaB, etaC = sol_analytique_unaire(tps, ini_A, ini_B, ini_C, sig_r_0, vol)
+    eta_A.append(etaA)
+    eta_B.append(etaB)
+    eta_C.append(etaC)
+
   dt = temps[it+1]-temps[it]
 
   # Initialisation du tableau de tallies
-  for c in compos:
+  for c in list_of_species:
       eta[c] = 0.
 
   for pmc in PMC:
@@ -159,7 +139,7 @@ while tps < temps_final:
         if tps_cur > dt:
             # Census
             tps_cur = dt
-            for c in compos:
+            for c in list_of_species:
                 eta[c] += pmc["densities"][c] * pmc["weight"]
 
         else:
@@ -183,12 +163,12 @@ while tps < temps_final:
                     reac = i
                     break
 
-            for c in compos:
+            for c in list_of_species:
                 pmc["densities"][c] += nu[reac][c]
 
   tps += dt
   cmdt = ""+str(tps)+" "
-  for c in compos:
+  for c in list_of_species:
    cmdt += str(eta[c] / vol)+" "
   cmd += "\n"+cmdt
 
@@ -197,12 +177,21 @@ output.write(cmd)
 output.close()
 
 
+# Comparaison des résultats à la référence
+if os.path.exists("ref.txt"):
+    print("Le fichier ref existe.")
+    data_ref = np.loadtxt("ref.txt")
+
+title = os.path.basename(os.path.abspath(""))
 data = np.loadtxt("rez.txt")
 j = 0
-for c in compos:
+for c in list_of_species:
     plt.plot(data[:,0], data[:,j+1], label=c)
+    if os.path.exists("ref.txt"):
+        plt.plot(data_ref[:,0], data_ref[:,j+1], label=c+"_ref")
     j = j+1
 
+plt.title(title)
 plt.xlabel("time")
 plt.ylabel("densities of the species")
 plt.grid(True)
@@ -212,10 +201,10 @@ plt.show()
 
 # cmd_gnu = "set sty da l;set grid; set xl 'time'; set yl 'densities of the species'; plot "
 # i = 3
-# cmd_gnu += "'rez.txt' lt 1 w lp  t '"+str(compos[0])+"'"
-# for c in compos:
-#    if (c!=compos[0]):
-#      cmd_gnu +=",'' u 1:"+str(i)+" lt "+str(i)+" w lp t '"+str(compos[i-2])+"'"
+# cmd_gnu += "'rez.txt' lt 1 w lp  t '"+str(list_of_species[0])+"'"
+# for c in list_of_species:
+#    if (c!=list_of_species[0]):
+#      cmd_gnu +=",'' u 1:"+str(i)+" lt "+str(i)+" w lp t '"+str(list_of_species[i-2])+"'"
 #      i +=1
 
 # cmd_gnu += ";pause -1"
