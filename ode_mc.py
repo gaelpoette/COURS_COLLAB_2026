@@ -148,54 +148,57 @@ while tps < temps_final:
       while tps_cur < dt:
 
           # Section efficace totale
-          sig = 0.
-          for i in range(len(list_reac)):
+        sig = 0.
+        for i in range(len(list_reac)):
+            prod = 1
+            # for indice_h in h :
+            #     prod *= pmc["densities"][indice_h]
 
-              exposant = 1
-              if list_type[i] == "desintegration":
-                  exposant = 0
-              volr = vol **exposant
-              sig += list_sigr[i] / volr * prod
+            exposant = 1
+            if list_type[i] == "desintegration":
+                exposant = 0
+            volr = vol **exposant
+            sig += list_sigr[i] / volr * prod
 
-          # Tirage du temps de la prochaine reaction
-          U = random.random()
-          tau = 1.e32
-          if sig > 0.:
-              tau = - log(U) / sig
+        # Tirage du temps de la prochaine reaction
+        U = random.random()
+        tau = 1.e32
+        if sig > 0.:
+            tau = - log(U) / sig
 
-          # Temps courant updaté
-          tps_cur += tau
+        # Temps courant updaté
+        tps_cur += tau
 
-          # Détermination de l'évenement que la pmc va subir
-          if tps_cur > dt:
-              # Census
-              tps_cur = dt
-              for c in compos:
-                  eta[c] += pmc["densities"][c] * pmc["weight"]
+        # Détermination de l'évenement que la pmc va subir
+        if tps_cur > dt:
+            # Census
+            tps_cur = dt
+            for c in compos:
+                eta[c] += pmc["densities"][c] * pmc["weight"]
 
-          else:
-              # Réaction
-              U = random.random()
+        else:
+            # Réaction
+            U = random.random()
 
-              reac = len(list_reac)-1
-              proba = 0.
-              for i in range(len(list_reac)-1):
-                  prod = 1.
-                  for indice_h in h[i]:
-                      prod *= pmc["densities"][indice_h]
+            reac = len(list_reac)-1
+            proba = 0.
+            for i in range(len(list_reac)-1):
+                prod = 1.
+                for indice_h in h[i]:
+                    prod *= pmc["densities"][indice_h]
 
-                  exposant = 1
-                  if list_type[i] == "desintegration":
-                      exposant = 0
-                  volr = vol**exposant
-                  proba += list_sigr[i] / volr * prod
+                exposant = 1
+                if list_type[i] == "desintegration":
+                    exposant = 0
+                volr = vol**exposant
+                proba += list_sigr[i] / volr * prod
 
-                  if U * sig < proba:
-                      reac = i
-                      break
+                if U * sig < proba:
+                    reac = i
+                    break
 
-              for c in compos:
-                  pmc["densities"][c] += nu[reac][c]
+            for c in compos:
+                pmc["densities"][c] += nu[reac][c]
 
   tps += dt
   cmdt = ""+str(tps)+" "
