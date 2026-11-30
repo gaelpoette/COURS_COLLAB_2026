@@ -33,13 +33,25 @@ if (not(len(list_reac)==len(list_sigr))):
   print("ATTENTION! LES LISTES DOIVENT AVOIR LA MEME TAILLE!")
   exit(1)
 
+
+
 # definition et lecture de la liste des compositions des réactions
-compos=[]
-reactants_of_reation=[]
-lecture_reactions(compos,list_reac,reactants_of_reation)
+compos = []
+reactants_of_reation = []
+list_types = []
+h = {}
+# lecture_reactions(compos,list_reac,reactants_of_reation)
+
+compos,reactants_of_reation,list_types,h = lecture_reactions(list_reac)
+#Ajouter verif pour stopper le programme si les listes sont vides (un message apparait mais le programme devrait continuer)
 
 print("liste des especes")
 print(compos)
+print(reactants_of_reation)
+print(list_types)
+print(h)
+
+
 
 #"conditions initiales en eta codée en dur pour l'instant
 eta={}
@@ -51,7 +63,7 @@ for c in compos:
 print("conditions initiales des espèces")
 print(eta)
 
-h={}
+# h={}
 nu={}
 for i in range(len(list_reac)):
     print("\n num de reaction = "+str(i)+"")
@@ -61,13 +73,14 @@ for i in range(len(list_reac)):
     print("type de reaction: "+list_type[i]+"")
 
     isnum=0
-    if list_type[i] == "binaire":
-          h[i] = [reactants_of_reation[0], reactants_of_reation[1]]
-    elif list_type[i] == "unaire":
-          h[i] = [reactants_of_reation[0]]
-    else:
-          print("type de reaction non reconnue")
-          exit(2)
+    #sortie souhaité {0 : ['e^-' , 'Ar'], 1 : ['B' , 'C'], 2: ['e^-', 'B']}
+    # if list_type[i] == "binaire":
+    #       h[i] = [reactants_of_reation[0], reactants_of_reation[1]]
+    # elif list_type[i] == "unaire":
+    #       h[i] = [reactants_of_reation[0]]
+    # else:
+    #       print("type de reaction non reconnue")
+    #       exit(2)
 
     #recuperation des vecteurs de coefficients stoechiométriques pour chaque reactions
     nu[i]={}
@@ -113,6 +126,7 @@ cmd+="\n"+str(tps)+" "
 for c in compos:
  cmd+=str(eta[c]/vol)+" "
 
+
 print("\n début du calcul")
 
 while tps < temps_final:
@@ -132,15 +146,16 @@ while tps < temps_final:
           # section efficace totale
           sig = 0.
           for i in range(len(list_reac)):
-              prod = 1.
-              for indice_h in h[i]:
-                  prod *= pmc["densities"][indice_h]
 
-              exposant = 1
-              if list_type[i] == "unaire":
-                  exposant = 0
-              volr = vol **exposant
-              sig+= list_sigr[i] / volr * prod
+            prod = 1.
+            for indice_h in h[i]:
+                prod *= pmc["densities"][indice_h]
+
+                exposant = 1
+                if list_type[i] == "unaire":
+                    exposant = 0
+                volr = vol **exposant
+                sig+= list_sigr[i] / volr * prod
 
           #tirage du temps de la prochaine reaction
           U = random.random()
@@ -206,17 +221,17 @@ plt.legend()
 plt.show()
 
 
-# cmd_gnu="set sty da l;set grid; set xl 'time'; set yl 'densities of the species'; plot "
-# i=3
-# cmd_gnu+="'rez.txt' lt 1 w lp  t '"+str(compos[0])+"'"
-# for c in compos:
-#    if not(c==compos[0]):
-#      cmd_gnu+=",'' u 1:"+str(i)+" lt "+str(i)+" w lp t '"+str(compos[i-2])+"'"
-#      i+=1
+cmd_gnu="set sty da l;set grid; set xl 'time'; set yl 'densities of the species'; plot "
+i=3
+cmd_gnu+="'rez.txt' lt 1 w lp  t '"+str(compos[0])+"'"
+for c in compos:
+   if not(c==compos[0]):
+     cmd_gnu+=",'' u 1:"+str(i)+" lt "+str(i)+" w lp t '"+str(compos[i-2])+"'"
+     i+=1
 
-# cmd_gnu+=";pause -1"
-# output = open("gnu.plot",'w')
-# output.write(cmd_gnu)
-# output.close()
+cmd_gnu+=";pause -1"
+output = open("gnu.plot",'w')
+output.write(cmd_gnu)
+output.close()
 
-# os.system("gnuplot gnu.plot")
+os.system("gnuplot gnu.plot")
