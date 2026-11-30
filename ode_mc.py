@@ -133,18 +133,18 @@ while tps < temps_final:
 
       while tps_cur < dt:
 
-          # Section efficace totale
-          sig = 0.
-          for i in range(len(list_reac)):
-              prod = 1.
-              for indice_h in h[i]:
-                  prod *= pmc["densities"][indice_h]
+        # Section efficace totale
+        sig = 0.
+        for i in range(len(list_reac)):
+          prod = 1.
+          for indice_h in h[i]:
+              prod *= pmc["densities"][indice_h]
 
-            exposant = 1
-            if list_type[i] == "desintegration":
-                exposant = 0
-            volr = vol **exposant
-            sig += list_sigr[i] / volr * prod
+          exposant = 1
+          if list_type[i] == "desintegration":
+              exposant = 0
+          volr = vol **exposant
+          sig += list_sigr[i] / volr * prod
 
         # Tirage du temps de la prochaine reaction
         U = random.random()
