@@ -3,14 +3,57 @@
 from math import *
 import matplotlib.pyplot as plt
 
-def lecture_reactions(compos,list_reac,compos_reac):
-    for i in range(len(list_reac)): 
-        compos_reac=(list_reac[i].split(' '))
-        for j in range(len(compos_reac)):
-            if not(compos_reac[j] in compos):
-                compos.append(compos_reac[j])
-    print("liste des especes")
-    print(compos)
+def lecture_reactions (list_reac) :
+    n = len(list_reac)
+    composition = []
+    list_type = []
+    h = {}
+    products_of_reac = {}
+    compo_reac = [[] for i in range(n)]
+    for i in range(n) :
+        split = (list_reac[i].split('->'))
+        if (not(len(split) == 2)) :
+            print("La reaction ",i," n'est pas au format souhaite : R1 + R2 -> P1 + P2")
+            print("format actuelle :",split,"\n\n")
+            return [],[]
+        reactif = [r.strip() for r in split[0].split('+')] #Les réactifs
+        if (len(reactif) == 0) :
+            print("Aucun réactif dans la reaction",i)
+        else :
+            list_type.append(len(reactif))
+            h[i] = reactif
+        product = [p.strip() for p in split[1].split('+')] #Les produits
+        if (len(reactif) == 0) :
+            print("Aucun produit dans la reaction",i)
+        else :
+            products_of_reac[i] = product
+        #Séparation des reactifs et produits pour faciliter un changement d'ecriture plus tard 
+        for reacts in reactif :
+            compo_reac[i].append(reacts)
+            if (not(reacts in composition)) :
+                composition.append(reacts)
+        for prod in product :
+            compo_reac[i].append(prod)
+            if (not(prod in composition)) :
+                composition.append(prod)
+
+
+    nu={}
+    for i in range(len(list_reac)):
+        nu[i] = {}
+        for reactant_or_product in composition:
+            nu[i][reactant_or_product] = 0
+        for reactant_or_product in composition:
+            if reactant_or_product in h[i] :
+                nu[i][reactant_or_product] += -1.
+            if reactant_or_product in products_of_reac[i] :
+                nu[i][reactant_or_product] += +1.
+
+    print(composition)
+    print(compo_reac)
+    print(list_type)
+    print(h)
+    return composition,compo_reac,h,nu
 
 def conditions_initiales_eta(compos,eta,vol):
     for c in compos:
