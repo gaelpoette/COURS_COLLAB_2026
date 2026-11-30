@@ -2,6 +2,13 @@
 Un petit code de cinétique chimique résolu par méthode MC volontairement imparfait mais que vous allez améliorer
 # COURS_COLLAB_2026
 
+CONSIGNES: 
+- passer la bnr avant chaque push
+cd fich_param 
+python BNR.py
+- garder la branche master 'propre'
+
+
 TODO:
 - [Mehdi] les pas de temps etc. dans param.py = bof bof
 - [Lanusan] les len(?): remplacer par une variable qui contient la valeur 
