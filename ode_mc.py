@@ -213,14 +213,21 @@ output.write(cmd)
 output.close()
 
 
+# Comparaison des résultats à la référence
+if os.path.exists("ref.txt"):
+    print("Le fichier ref existe.")
+    data_ref = np.loadtxt("ref.txt")
+
+title = os.path.basename(os.path.abspath(""))
 data = np.loadtxt("rez.txt")
 j = 0
 for c in compos:
     plt.plot(data[:,0], data[:,j+1], label=c)
+    if os.path.exists("ref.txt"):
+        plt.plot(data_ref[:,0], data_ref[:,j+1], label=c+"_ref")
     j = j+1
 
-# affichage_sol(temps, eta_A, eta_B, eta_C)
-
+plt.title(title)
 plt.xlabel("time")
 plt.ylabel("densities of the species")
 plt.grid(True)
