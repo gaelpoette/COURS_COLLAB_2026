@@ -6,6 +6,9 @@ from string import *
 import os
 import random
 
+import matplotlib.pyplot as plt
+import numpy as np
+
 
 # importation des paramètres
 from param import *
@@ -179,18 +182,31 @@ output = open("rez.txt",'w')
 output.write(cmd)
 output.close()
 
-cmd_gnu="set sty da l;set grid; set xl 'time'; set yl 'densities of the species'; plot "
-i=3
-cmd_gnu+="'rez.txt' lt 1 w lp  t '"+str(compos[0])+"'"
+
+data = np.loadtxt("rez.txt")
+j=0
 for c in compos:
-   if not(c==compos[0]):
-     cmd_gnu+=",'' u 1:"+str(i)+" lt "+str(i)+" w lp t '"+str(compos[i-2])+"'"
-     i+=1
+    plt.plot(data[:,0], data[:,j+1], label=c)
+    j=j+1
 
-cmd_gnu+=";pause -1"
-output = open("gnu.plot",'w')
-output.write(cmd_gnu)
-output.close()
+plt.xlabel("time")
+plt.ylabel("densities of the species")
+plt.grid(True)
+plt.legend()
+plt.show()
 
-os.system("gnuplot gnu.plot")
 
+# cmd_gnu="set sty da l;set grid; set xl 'time'; set yl 'densities of the species'; plot "
+# i=3
+# cmd_gnu+="'rez.txt' lt 1 w lp  t '"+str(compos[0])+"'"
+# for c in compos:
+#    if not(c==compos[0]):
+#      cmd_gnu+=",'' u 1:"+str(i)+" lt "+str(i)+" w lp t '"+str(compos[i-2])+"'"
+#      i+=1
+
+# cmd_gnu+=";pause -1"
+# output = open("gnu.plot",'w')
+# output.write(cmd_gnu)
+# output.close()
+
+# os.system("gnuplot gnu.plot")
