@@ -47,7 +47,9 @@ print(eta)
 
 h={}
 nu={}
-for i in range(len(list_reac)):
+
+def compute_stochiometry(list_reac, reactants_of_reaction, list_type, h, nu) :
+   for i in range(len(list_reac)):
     print("\n num de reaction = "+str(i)+"")
     print(reactants_of_reaction[i])
     # recuperation du vecteur des reactifs
@@ -69,19 +71,21 @@ for i in range(len(list_reac)):
         num = 0
         print(reactant_or_product)
         for c in reactants_of_reaction[i]:
-          isnum=0
-          if list_type[i] == "binaire":
-              isnum = (num == 0 or num == 1)
-          if list_type[i] == "unaire":
-              isnum = (num == 0)
+            isnum=0
+            if list_type[i] == "binaire":
+                isnum = (num == 0 or num == 1)
+            if list_type[i] == "unaire":
+                isnum = (num == 0)
 
-          if c == reactant_or_product and (isnum): #réactions à 2 réactifs
-              nu[i][reactant_or_product] += -1.
-          if c == reactant_or_product and (not isnum): #réactions à 2 réactifs
-              nu[i][reactant_or_product] +=  1.
-          else:
-              nu[i][reactant_or_product] +=  0.
-          num+=1
+            if c == reactant_or_product and (isnum): #réactions à 2 réactifs
+                nu[i][reactant_or_product] += -1.
+            if c == reactant_or_product and (not isnum): #réactions à 2 réactifs
+                nu[i][reactant_or_product] +=  1.
+            else:
+                nu[i][reactant_or_product] +=  0.
+            num+=1
+
+compute_stochiometry(list_reac, reactants_of_reaction, list_type, h, nu)
 
 print("\nles listes de réactifs (h) pour chaque reaction")
 print(h)

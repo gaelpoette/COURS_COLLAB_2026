@@ -36,25 +36,13 @@ if (nreac != nsigr):
   print("ATTENTION! LES LISTES DOIVENT AVOIR LA MEME TAILLE!")
   exit(1)
 
-
-
-# definition et lecture de la liste des compositions des réactions
-compos = []
-reactants_of_reation = []
-list_types = []
-h = {}
-# lecture_reactions(compos,list_reac,reactants_of_reation)
-
-compos,reactants_of_reation,list_types,h = lecture_reactions(list_reac)
-#Ajouter verif pour stopper le programme si les listes sont vides (un message apparait mais le programme devrait continuer)
+# Définition et lecture de la liste des compositions des réactions
+compos=[]
+reactants_of_reaction=[]
+lecture_reactions(compos,list_reac,reactants_of_reaction)
 
 print("liste des especes")
 print(compos)
-print(reactants_of_reation)
-print(list_types)
-print(h)
-
-
 
 # Conditions initiales en eta codée en dur pour l'instant
 eta={}
@@ -66,9 +54,9 @@ for c in compos:
 print("conditions initiales des espèces")
 print(eta)
 
-# h={}
-nu={}
-for i in range(len(list_reac)):
+h = {}
+nu = {}
+for i in range(nreac):
     print("\n num de reaction = "+str(i)+"")
     reac = list_reac[i]
     reactants_of_reaction = reac.split(' ')
@@ -76,15 +64,14 @@ for i in range(len(list_reac)):
     # Récupération du vecteur des reactifs
     print("type de reaction: "+list_type[i]+"")
 
-    isnum=0
-    #sortie souhaité {0 : ['e^-' , 'Ar'], 1 : ['B' , 'C'], 2: ['e^-', 'B']}
-    # if list_type[i] == "binaire":
-    #       h[i] = [reactants_of_reation[0], reactants_of_reation[1]]
-    # elif list_type[i] == "unaire":
-    #       h[i] = [reactants_of_reation[0]]
-    # else:
-    #       print("type de reaction non reconnue")
-    #       exit(2)
+    isnum = 0
+    if list_type[i] == "binaire":
+          h[i] = [reactants_of_reaction[0], reactants_of_reaction[1]]
+    elif list_type[i] == "desintegration":
+          h[i] = [reactants_of_reaction[0]]
+    else:
+          print("type de reaction non reconnue")
+          exit(2)
 
     # Récuperation des vecteurs de coefficients stoechiométriques pour chaque reactions
     nu[i] = {}
@@ -130,7 +117,6 @@ cmd += "\n"+str(tps)+" "
 for c in compos:
  cmd += str(eta[c]/vol)+" "
 
-
 print("\n début du calcul")
 
 while tps < temps_final:
@@ -148,11 +134,11 @@ while tps < temps_final:
       while tps_cur < dt:
 
           # Section efficace totale
-        sig = 0.
-        for i in range(len(list_reac)):
-            prod = 1
-            # for indice_h in h :
-            #     prod *= pmc["densities"][indice_h]
+          sig = 0.
+          for i in range(len(list_reac)):
+              prod = 1.
+              for indice_h in h[i]:
+                  prod *= pmc["densities"][indice_h]
 
             exposant = 1
             if list_type[i] == "desintegration":
@@ -237,4 +223,4 @@ plt.show()
 # output.write(cmd_gnu)
 # output.close()
 
-os.system("gnuplot gnu.plot")
+# os.system("gnuplot gnu.plot")
