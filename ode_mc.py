@@ -13,7 +13,7 @@ import numpy as np
 from fonctions import *
 
 # importation des paramètres
-from param import *
+from fich_cas_test.param import *
 
 nreac = len(list_reac)
 nsigr = len(list_sigr)
@@ -48,17 +48,21 @@ conditions_initiales_eta(compos,eta,vol)
 h={}
 nu={}
 for i in range(len(list_reac)):
+    h={}
+nu={}
+for i in range(len(list_reac)):
     print("\n num de reaction = "+str(i)+"")
     reac = list_reac[i]
-    print(reactants_of_reaction[i])
+    compos_reac = (reac.split(' '))
+    print(compos_reac)
     # recuperation du vecteur des reactifs
     print("type de reaction: "+list_type[i]+"")
 
     isnum=0
     if list_type[i] == "binaire":
-          h[i] = [reactants_of_reaction[0], reactants_of_reaction[1]]
-    elif list_type[i] == "unaire":
-          h[i] = [reactants_of_reaction[0]]
+          h[i] = [compos_reac[0], compos_reac[1]]
+    elif list_type[i] == "desintegration":
+          h[i] = [compos_reac[0]]
     else:
           print("type de reaction non reconnue")
           exit(2)
@@ -69,11 +73,11 @@ for i in range(len(list_reac)):
     for cg in compos:
         nu[i][cg] = 0.
         num = 0
-        for c in reactants_of_reaction:
+        for c in compos_reac:
           isnum=0
           if list_type[i] == "binaire":
               isnum = (num == 0 or num == 1)
-          if list_type[i] == "unaire":
+          if list_type[i] == "desintegration":
               isnum = (num == 0)
           if c == cg and (isnum): #réactions à 2 réactifs
               nu[i][cg] += -1.
@@ -131,7 +135,7 @@ while tps < temps_final:
                   prod *= pmc["densities"][indice_h]
 
               exposant = 1
-              if list_type[i] == "unaire":
+              if list_type[i] == "desintegration":
                   exposant = 0
               volr = vol **exposant
               sig+= list_sigr[i] / volr * prod
@@ -164,7 +168,7 @@ while tps < temps_final:
                       prod *= pmc["densities"][indice_h]
 
                   exposant = 1
-                  if list_type[i] == "unaire":
+                  if list_type[i] == "desintegration":
                       exposant = 0
                   volr = vol **exposant
                   proba+= list_sigr[i] / volr * prod

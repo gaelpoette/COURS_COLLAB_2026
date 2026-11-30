@@ -28,7 +28,7 @@ TODO:
    la fonction init des particules
    la fonction tirage du temps de choc
    la fonction tirage de la reaction
-- variables dont le nom = une seule lettre ou le nom n'est pas explicite
+- [Maïlys] variables dont le nom = une seule lettre ou le nom n'est pas explicite
 - [Yann] ex: not(a==b) <==> a!=b etc. Eviter 12000 façons différentes de faire la même chose et qui génère des difficultés de lisibilité 
 - [Mathis] beaucoup de variables qui servent pas vraiment (nmc qui est traitre car dans le nom de variables)
 - [Mathias] plot avec matplotlib?  
