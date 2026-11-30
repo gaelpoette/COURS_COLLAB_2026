@@ -6,31 +6,31 @@ from string import *
 import os
 import random
 
-#importation des fonctions
+# Importation des fonctions
 from fonctions import *
 
-# importation des paramètres
+# Importation des paramètres
 from param import *
 
 
 # On fixe la graine 
 random.seed(7)
 
-# initialisation de la liste des temps d'intérêt
+# Initialisation de la liste des temps d'intérêt
 Nt = int(temps_final/dt)
-temps=[]
-t=0.
+temps = []
+t = 0.
 for it in range(Nt):
     temps.append(t)
-    t+=dt
+    t += dt
 
 print("liste des reactions")
 print(list_reac)
-if (not(len(list_reac)==len(list_sigr))):
+if (len(list_reac) != len(list_sigr)):
   print("ATTENTION! LES LISTES DOIVENT AVOIR LA MEME TAILLE!")
   exit(1)
 
-# definition et lecture de la liste des compositions des réactions
+# Définition et lecture de la liste des compositions des réactions
 compos=[]
 compos_reac=[]
 lecture_reactions(compos,list_reac,compos_reac)
@@ -38,7 +38,7 @@ lecture_reactions(compos,list_reac,compos_reac)
 print("liste des especes")
 print(compos)
 
-#"conditions initiales en eta codée en dur pour l'instant
+# Conditions initiales en eta codée en dur pour l'instant
 eta={}
 for c in compos:
     eta[c]=0.
@@ -67,21 +67,21 @@ for i in range(len(list_reac)):
           print("type de reaction non reconnue")
           exit(2)
 
-    #recuperation des vecteurs de coefficients stoechiométriques pour chaque reactions
+    # Récuperation des vecteurs de coefficients stoechiométriques pour chaque reactions
     nu[i]={}
-    #print compos
+    # Print compos
     for cg in compos:
         nu[i][cg] = 0.
         num = 0
         for c in compos_reac:
-          isnum=0
+          isnum = 0
           if list_type[i] == "binaire":
-              isnum = (num == 0 or num == 1)
+              isnum = ((num == 0) or (num == 1))
           if list_type[i] == "unaire":
               isnum = (num == 0)
-          if c == cg and (isnum): #réactions à 2 réactifs
+          if c == cg and (isnum): # Réactions à 2 réactifs
               nu[i][cg] += -1.
-          if c == cg and (not isnum): #réactions à 2 réactifs
+          if c == cg and (not isnum): # Réactions à 2 réactifs
               nu[i][cg] +=  1.
           else:
               nu[i][cg] +=  0.
@@ -90,26 +90,26 @@ print("\nles listes de réactifs (h) pour chaque reaction")
 print(h)
 print("les coefficients stoechiométriques (nu) pour chaque reaction")
 print(nu)
-# population de particules représentant la condition initiale
-PMC=[]
+# Population de particules représentant la condition initiale
+PMC = []
 for nmc in range(Nmc):
     w=1. / Nmc
-    eta_nmc={}
+    eta_nmc = {}
     for c in compos:
         eta_nmc[c] = eta[c]
     pmc = {"weight" : w, "densities" : eta_nmc}
     PMC.append(pmc)
 
-#entete du fichier
-cmd="\n"+"#temps"+" "
+# Entête du fichier
+cmd = "\n"+"#temps"+" "
 for c in compos:
  cmd+=str(c)+" "
 
-it=0
+it = 0
 tps = 0.
-cmd+="\n"+str(tps)+" "
+cmd += "\n"+str(tps)+" "
 for c in compos:
- cmd+=str(eta[c]/vol)+" "
+ cmd += str(eta[c]/vol)+" "
 
 print("\n début du calcul")
 
@@ -117,7 +117,7 @@ while tps < temps_final:
 
   dt = temps[it+1]-temps[it]
 
-  # initialisation du tableau de tallies
+  # Initialisation du tableau de tallies
   for c in compos:
       eta[c] = 0.
 
@@ -127,7 +127,7 @@ while tps < temps_final:
 
       while tps_cur < dt:
 
-          # section efficace totale
+          # Section efficace totale
           sig = 0.
           for i in range(len(list_reac)):
               prod = 1.
@@ -138,26 +138,26 @@ while tps < temps_final:
               if list_type[i] == "unaire":
                   exposant = 0
               volr = vol **exposant
-              sig+= list_sigr[i] / volr * prod
+              sig += list_sigr[i] / volr * prod
 
-          #tirage du temps de la prochaine reaction
+          # Tirage du temps de la prochaine reaction
           U = random.random()
           tau = 1.e32
           if sig > 0.:
               tau = - log(U) / sig
 
-          # temps courant updaté
+          # Temps courant updaté
           tps_cur += tau
 
-          # détermination de l'évenement que la pmc va subir
+          # Détermination de l'évenement que la pmc va subir
           if tps_cur > dt:
-              #census
+              # Census
               tps_cur = dt
               for c in compos:
                   eta[c] += pmc["densities"][c] * pmc["weight"]
 
           else:
-              #reaction
+              # Réaction
               U = random.random()
 
               reac = len(list_reac)-1
@@ -170,35 +170,35 @@ while tps < temps_final:
                   exposant = 1
                   if list_type[i] == "unaire":
                       exposant = 0
-                  volr = vol **exposant
-                  proba+= list_sigr[i] / volr * prod
+                  volr = vol**exposant
+                  proba += list_sigr[i] / volr * prod
 
                   if U * sig < proba:
                       reac = i
                       break
 
               for c in compos:
-                  pmc["densities"][c]+=nu[reac][c]
+                  pmc["densities"][c] += nu[reac][c]
 
-  tps+=dt
-  cmdt=""+str(tps)+" "
+  tps += dt
+  cmdt = ""+str(tps)+" "
   for c in compos:
-   cmdt+=str(eta[c] / vol)+" "
-  cmd+="\n"+cmdt
+   cmdt += str(eta[c] / vol)+" "
+  cmd += "\n"+cmdt
 
 output = open("rez.txt",'w')
 output.write(cmd)
 output.close()
 
-cmd_gnu="set sty da l;set grid; set xl 'time'; set yl 'densities of the species'; plot "
-i=3
-cmd_gnu+="'rez.txt' lt 1 w lp  t '"+str(compos[0])+"'"
+cmd_gnu = "set sty da l;set grid; set xl 'time'; set yl 'densities of the species'; plot "
+i = 3
+cmd_gnu += "'rez.txt' lt 1 w lp  t '"+str(compos[0])+"'"
 for c in compos:
-   if not(c==compos[0]):
-     cmd_gnu+=",'' u 1:"+str(i)+" lt "+str(i)+" w lp t '"+str(compos[i-2])+"'"
-     i+=1
+   if (c != compos[0]):
+     cmd_gnu += ",'' u 1:"+str(i)+" lt "+str(i)+" w lp t '"+str(compos[i-2])+"'"
+     i += 1
 
-cmd_gnu+=";pause -1"
+cmd_gnu += ";pause -1"
 output = open("gnu.plot",'w')
 output.write(cmd_gnu)
 output.close()
