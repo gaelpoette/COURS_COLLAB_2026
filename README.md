@@ -34,3 +34,5 @@ TODO:
     - else pour +=0 ne sert à rien
 - dictionnaire par des listes?
 - [Anass] mettre les conditions initiales en param.py et Makefile
+- code dupliqué à certains endroits
+- modifier le star import pour param.liste ou autre
