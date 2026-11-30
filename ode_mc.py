@@ -38,9 +38,9 @@ if (nreac != nsigr):
 
 # Définition et lecture de la liste des list_of_speciesitions des réactions
 list_of_species=[]
-reactants_of_reaction=[]
-h= {}
-nu = {}
+reactants_of_reaction = []
+h = {}
+# lecture_reactions(compos,list_reac,reactants_of_reation)
 
 list_of_species,reactants_of_reaction,h,nu = lecture_reactions(list_reac)
 
@@ -123,7 +123,7 @@ while tps < temps_final:
               prod *= pmc["densities"][indice_h]
 
           exposant = 1
-          if list_type[i] == "desintegration":
+          if len(h[i]) == 1:
               exposant = 0
           volr = vol **exposant
           sig += list_sigr[i] / volr * prod
@@ -156,7 +156,7 @@ while tps < temps_final:
                     prod *= pmc["densities"][indice_h]
 
                 exposant = 1
-                if list_type[i] == "desintegration":
+                if len(h[i]) == 1:
                     exposant = 0
                 volr = vol**exposant
                 proba += list_sigr[i] / volr * prod
