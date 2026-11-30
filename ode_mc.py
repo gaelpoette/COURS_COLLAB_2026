@@ -46,10 +46,7 @@ print(compos)
 
 # Conditions initiales en eta codée en dur pour l'instant
 eta={}
-for c in compos:
-    eta[c]=0.
-    if c=="Ar" or c=="e^-" or c=='A':
-      eta[c] = 1. * vol
+conditions_initiales_eta(compos,eta,vol)
 	
 print("conditions initiales des espèces")
 print(eta)
