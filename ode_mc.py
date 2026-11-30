@@ -134,7 +134,7 @@ while tps < temps_final:
 
           # section efficace totale
           sig = 0.
-          for i in range(len(list_reac)):
+          for i in range(nreac):
               prod = 1.
               for indice_h in h[i]:
                   prod *= pmc["densities"][indice_h]
