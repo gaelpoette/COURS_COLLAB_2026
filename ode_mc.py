@@ -15,6 +15,9 @@ from fonctions import *
 # importation des paramètres
 from param import *
 
+nreac = len(list_reac)
+nsigr = len(list_sigr)
+
 
 # On fixe la graine 
 random.seed(7)
@@ -29,7 +32,7 @@ for it in range(Nt):
 
 print("liste des reactions")
 print(list_reac)
-if (not(len(list_reac)==len(list_sigr))):
+if (not(nreac==nsigr)):
   print("ATTENTION! LES LISTES DOIVENT AVOIR LA MEME TAILLE!")
   exit(1)
 
