@@ -14,7 +14,7 @@ def lecture_reactions(compos,list_reac,compos_reac):
 
 def conditions_initiales_eta(compos,eta,vol):
     for c in compos:
-        eta[c]=0.
+        eta[c] = 0.
         if c=="Ar" or c=="e^-":
             eta[c] = 1. * vol
     print("conditions initiales des espèces")
