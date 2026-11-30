@@ -39,6 +39,8 @@ if (nreac != nsigr):
 # Définition et lecture de la liste des list_of_speciesitions des réactions
 list_of_species=[]
 reactants_of_reaction=[]
+h= {}
+nu = {}
 
 list_of_species,reactants_of_reaction,h,nu = lecture_reactions(list_reac)
 
