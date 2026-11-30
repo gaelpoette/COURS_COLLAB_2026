@@ -37,5 +37,10 @@ TODO:
 
 
 
+
+- code dupliqué à certains endroits
+- modifier le star import pour param.liste ou autre
+
+
 Plus TODO parce que terminé (= testé + validé) 
 - [Roméo] h maj et H minuscule = bof bof
