@@ -10,6 +10,14 @@ import random
 # importation des paramètres
 from param import *
 
+# initialisation de la liste des temps d'intérêt
+Nt = int(temps_final/dt)
+temps=[]
+t=0.
+for it in range(Nt):
+    temps.append(t)
+    t+=dt
+
 print("liste des reactions")
 print(list_reac)
 if (not(len(list_reac)==len(list_sigr))):
