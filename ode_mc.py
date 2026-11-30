@@ -21,7 +21,7 @@ for it in range(Nt):
 print("liste des reactions")
 print(list_reac)
 if (not(len(list_reac)==len(list_sigr))):
-  print("ATTENTION! LES LISTES DOIVENT AVOIR LA MEME TAILLE!")
+  print("ATTENTION! LA LISTE DES REACTIFS DOIT AVOIR LA MEME TAILLE QUE LA LISTE DES CONSTANTES!")
   exit(1)
 
 # lecture de la liste des compositions des réactions
