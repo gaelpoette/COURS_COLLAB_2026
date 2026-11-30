@@ -12,7 +12,7 @@ TODO:
 - [Mélanie] réaction 'unaire" avec solution analytique A->B+C
 - solution analytique cas nonlinéaire? Si oui la mettre dans un cas test et se comparer
 - [Sylvain] "ATTENTION! LES LISTES DOIVENT AVOIR LA MEME TAILLE!" on ne sait de quelles listes il s'agit
-- [Roméo] h maj et H minuscule = bof bof
+- [Roméo] test reproductibilité des résultats
 - [Jacques] on a des variables qui servent une fois, pour pas vraiment grand chose en termes d'apport (ex. de reac)
 - [Valentin] structuration: encapsulation
    raisons: - test unitaire sur fct encapsulée
@@ -34,5 +34,13 @@ TODO:
     - else pour +=0 ne sert à rien
 - dictionnaire par des listes?
 - [Anass] mettre les conditions initiales en param.py et Makefile
+
+
+
+
 - code dupliqué à certains endroits
 - modifier le star import pour param.liste ou autre
+
+
+Plus TODO parce que terminé (= testé + validé) 
+- [Roméo] h maj et H minuscule = bof bof
