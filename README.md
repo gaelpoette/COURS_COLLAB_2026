@@ -33,4 +33,4 @@ TODO:
                                              veut-on la fonctionnalité? 
     - else pour +=0 ne sert à rien
 - dictionnaire par des listes?
-- 
+- [Anass] mettre les conditions initiales en param.py
