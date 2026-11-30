@@ -24,7 +24,7 @@ TODO:
    la fonction tirage du temps de choc
    la fonction tirage de la reaction
 - variables dont le nom = une seule lettre ou le nom n'est pas explicite
-- ex: not(a==b) <==> a!=b etc. Eviter 12000 façons différentes de faire la même chose et qui génère des difficultés de lisibilité 
+- [Yann] ex: not(a==b) <==> a!=b etc. Eviter 12000 façons différentes de faire la même chose et qui génère des difficultés de lisibilité 
 - [Mathis] beaucoup de variables qui servent pas vraiment (nmc qui est traitre car dans le nom de variables)
 - [Mathias] plot avec matplotlib?  
 - [Adrien] boucle "for cg ":
@@ -33,4 +33,6 @@ TODO:
                                              veut-on la fonctionnalité? 
     - else pour +=0 ne sert à rien
 - dictionnaire par des listes?
-- 
+- [Anass] mettre les conditions initiales en param.py et Makefile
+- code dupliqué à certains endroits
+- modifier le star import pour param.liste ou autre
