@@ -12,6 +12,9 @@ from fonctions import *
 # Importation des paramètres
 from param import *
 
+nreac = len(list_reac)
+nsigr = len(list_sigr)
+
 
 # On fixe la graine 
 random.seed(7)
@@ -26,14 +29,14 @@ for it in range(Nt):
 
 print("liste des reactions")
 print(list_reac)
-if (len(list_reac) != len(list_sigr)):
+if (nreac != nsigr):
   print("ATTENTION! LES LISTES DOIVENT AVOIR LA MEME TAILLE!")
   exit(1)
 
 # Définition et lecture de la liste des compositions des réactions
 compos=[]
-compos_reac=[]
-lecture_reactions(compos,list_reac,compos_reac)
+reactants_of_reaction=[]
+lecture_reactions(compos,list_reac,reactants_of_reaction)
 
 print("liste des especes")
 print(compos)
@@ -48,32 +51,31 @@ for c in compos:
 print("conditions initiales des espèces")
 print(eta)
 
-h={}
-nu={}
-for i in range(len(list_reac)):
+h = {}
+nu = {}
+for i in range(nreac):
     print("\n num de reaction = "+str(i)+"")
     reac = list_reac[i]
-    compos_reac = (reac.split(' '))
-    print(compos_reac)
-    # recuperation du vecteur des reactifs
+    print(reactants_of_reaction[i])
+    # Récupération du vecteur des reactifs
     print("type de reaction: "+list_type[i]+"")
 
-    isnum=0
+    isnum = 0
     if list_type[i] == "binaire":
-          h[i] = [compos_reac[0], compos_reac[1]]
+          h[i] = [reactants_of_reaction[0], reactants_of_reaction[1]]
     elif list_type[i] == "unaire":
-          h[i] = [compos_reac[0]]
+          h[i] = [reactants_of_reaction[0]]
     else:
           print("type de reaction non reconnue")
           exit(2)
 
     # Récuperation des vecteurs de coefficients stoechiométriques pour chaque reactions
-    nu[i]={}
+    nu[i] = {}
     # Print compos
     for cg in compos:
         nu[i][cg] = 0.
         num = 0
-        for c in compos_reac:
+        for c in reactants_of_reaction:
           isnum = 0
           if list_type[i] == "binaire":
               isnum = ((num == 0) or (num == 1))
@@ -92,7 +94,7 @@ print("les coefficients stoechiométriques (nu) pour chaque reaction")
 print(nu)
 # Population de particules représentant la condition initiale
 PMC = []
-for nmc in range(Nmc):
+for _ in range(Nmc):
     w=1. / Nmc
     eta_nmc = {}
     for c in compos:
@@ -103,7 +105,7 @@ for nmc in range(Nmc):
 # Entête du fichier
 cmd = "\n"+"#temps"+" "
 for c in compos:
- cmd+=str(c)+" "
+ cmd += str(c)+" "
 
 it = 0
 tps = 0.
@@ -190,18 +192,31 @@ output = open("rez.txt",'w')
 output.write(cmd)
 output.close()
 
-cmd_gnu = "set sty da l;set grid; set xl 'time'; set yl 'densities of the species'; plot "
-i = 3
-cmd_gnu += "'rez.txt' lt 1 w lp  t '"+str(compos[0])+"'"
+
+data = np.loadtxt("rez.txt")
+j = 0
 for c in compos:
-   if (c != compos[0]):
-     cmd_gnu += ",'' u 1:"+str(i)+" lt "+str(i)+" w lp t '"+str(compos[i-2])+"'"
-     i += 1
+    plt.plot(data[:,0], data[:,j+1], label=c)
+    j = j+1
 
-cmd_gnu += ";pause -1"
-output = open("gnu.plot",'w')
-output.write(cmd_gnu)
-output.close()
+plt.xlabel("time")
+plt.ylabel("densities of the species")
+plt.grid(True)
+plt.legend()
+plt.show()
 
-os.system("gnuplot gnu.plot")
 
+# cmd_gnu = "set sty da l;set grid; set xl 'time'; set yl 'densities of the species'; plot "
+# i = 3
+# cmd_gnu += "'rez.txt' lt 1 w lp  t '"+str(compos[0])+"'"
+# for c in compos:
+#    if (c!=compos[0]):
+#      cmd_gnu +=",'' u 1:"+str(i)+" lt "+str(i)+" w lp t '"+str(compos[i-2])+"'"
+#      i +=1
+
+# cmd_gnu += ";pause -1"
+# output = open("gnu.plot",'w')
+# output.write(cmd_gnu)
+# output.close()
+
+# os.system("gnuplot gnu.plot")
