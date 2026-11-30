@@ -1,5 +1,7 @@
 #!/usr/bin/python
 # -*- coding: iso-8859-1 -*-
+from math import *
+import matplotlib.pyplot as plt
 
 def lecture_reactions (list_reac) :
     n = len(list_reac)
@@ -71,3 +73,8 @@ def sol_analytique_unaire(t, eta_A0, eta_B0, eta_C0, sigma_0, V1) :     # Soluti
     eta_C = eta_A0 * (1.0 - exp(-(sigma_0/V1) * t)) + eta_C0
 
     return eta_A, eta_B, eta_C
+
+def affichage_sol(t, solA, solB, solC) :
+    plt.plot(t, solA, '-', label="Solution analytique - espèce A")
+    plt.plot(t, solB, '-', label="Solution analytique - espèce B")
+    plt.plot(t, solC, '--', label="Solution analytique - espèce C")
