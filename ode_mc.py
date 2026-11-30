@@ -8,7 +8,7 @@ import random
 
 
 # importation des paramètres
-from param import *
+from fich_cas_test.param import *
 
 # initialisation de la liste des temps d'intérêt
 Nt = int(temps_final/dt)
