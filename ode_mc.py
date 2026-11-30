@@ -56,7 +56,7 @@ print(eta)
 
 h={}
 nu={}
-for i in range(len(list_reac)):
+for i in range(nreac):
     print("\n num de reaction = "+str(i)+"")
     reac = list_reac[i]
     print(reactants_of_reaction[i])
