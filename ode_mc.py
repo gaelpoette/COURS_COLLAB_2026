@@ -10,6 +10,11 @@ import random
 # importation des paramètres
 from param import *
 
+
+# On fixe la graine 
+random.seed(7)
+
+
 print("liste des reactions")
 print(list_reac)
 if (not(len(list_reac)==len(list_sigr))):
