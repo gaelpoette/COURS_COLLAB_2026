@@ -12,6 +12,10 @@ from fonctions import *
 # importation des paramètres
 from param import *
 
+
+# On fixe la graine 
+random.seed(7)
+
 # initialisation de la liste des temps d'intérêt
 Nt = int(temps_final/dt)
 temps=[]
