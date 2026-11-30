@@ -92,7 +92,7 @@ print("les coefficients stoechiométriques (nu) pour chaque reaction")
 print(nu)
 # population de particules représentant la condition initiale
 PMC=[]
-for nmc in range(Nmc):
+for _ in range(Nmc):
     w=1. / Nmc
     eta_nmc={}
     for c in compos:
