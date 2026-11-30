@@ -6,21 +6,9 @@ from string import *
 import os
 import random
 
-import matplotlib.pyplot as plt
-import numpy as np
-
-#importation des fonctions
-from fonctions import *
 
 # importation des paramètres
 from param import *
-
-nreac = len(list_reac)
-nsigr = len(list_sigr)
-
-
-# On fixe la graine 
-random.seed(7)
 
 # initialisation de la liste des temps d'intérêt
 Nt = int(temps_final/dt)
@@ -32,14 +20,18 @@ for it in range(Nt):
 
 print("liste des reactions")
 print(list_reac)
-if (not(nreac==nsigr)):
+if (not(len(list_reac)==len(list_sigr))):
   print("ATTENTION! LES LISTES DOIVENT AVOIR LA MEME TAILLE!")
   exit(1)
 
-# definition et lecture de la liste des compositions des réactions
+# lecture de la liste des compositions des réactions
+
 compos=[]
-reactants_of_reaction=[]
-lecture_reactions(compos,list_reac,reactants_of_reaction)
+for i in range(len(list_reac)): 
+  compos_reac=(list_reac[i].split(' '))
+  for j in range(len(compos_reac)):
+     if not(compos_reac[j] in compos):
+       compos.append(compos_reac[j])
 
 print("liste des especes")
 print(compos)
@@ -56,18 +48,19 @@ print(eta)
 
 h={}
 nu={}
-for i in range(nreac):
+for i in range(len(list_reac)):
     print("\n num de reaction = "+str(i)+"")
     reac = list_reac[i]
-    print(reactants_of_reaction[i])
+    compos_reac = (reac.split(' '))
+    print(compos_reac)
     # recuperation du vecteur des reactifs
     print("type de reaction: "+list_type[i]+"")
 
     isnum=0
     if list_type[i] == "binaire":
-          h[i] = [reactants_of_reaction[0], reactants_of_reaction[1]]
+          h[i] = [compos_reac[0], compos_reac[1]]
     elif list_type[i] == "unaire":
-          h[i] = [reactants_of_reaction[0]]
+          h[i] = [compos_reac[0]]
     else:
           print("type de reaction non reconnue")
           exit(2)
@@ -78,7 +71,7 @@ for i in range(nreac):
     for cg in compos:
         nu[i][cg] = 0.
         num = 0
-        for c in reactants_of_reaction:
+        for c in compos_reac:
           isnum=0
           if list_type[i] == "binaire":
               isnum = (num == 0 or num == 1)
@@ -97,7 +90,7 @@ print("les coefficients stoechiométriques (nu) pour chaque reaction")
 print(nu)
 # population de particules représentant la condition initiale
 PMC=[]
-for _ in range(Nmc):
+for nmc in range(Nmc):
     w=1. / Nmc
     eta_nmc={}
     for c in compos:
@@ -195,31 +188,18 @@ output = open("rez.txt",'w')
 output.write(cmd)
 output.close()
 
-
-data = np.loadtxt("rez.txt")
-j=0
+cmd_gnu="set sty da l;set grid; set xl 'time'; set yl 'densities of the species'; plot "
+i=3
+cmd_gnu+="'rez.txt' lt 1 w lp  t '"+str(compos[0])+"'"
 for c in compos:
-    plt.plot(data[:,0], data[:,j+1], label=c)
-    j=j+1
+   if not(c==compos[0]):
+     cmd_gnu+=",'' u 1:"+str(i)+" lt "+str(i)+" w lp t '"+str(compos[i-2])+"'"
+     i+=1
 
-plt.xlabel("time")
-plt.ylabel("densities of the species")
-plt.grid(True)
-plt.legend()
-plt.show()
+cmd_gnu+=";pause -1"
+output = open("gnu.plot",'w')
+output.write(cmd_gnu)
+output.close()
 
+os.system("gnuplot gnu.plot")
 
-# cmd_gnu="set sty da l;set grid; set xl 'time'; set yl 'densities of the species'; plot "
-# i=3
-# cmd_gnu+="'rez.txt' lt 1 w lp  t '"+str(compos[0])+"'"
-# for c in compos:
-#    if not(c==compos[0]):
-#      cmd_gnu+=",'' u 1:"+str(i)+" lt "+str(i)+" w lp t '"+str(compos[i-2])+"'"
-#      i+=1
-
-# cmd_gnu+=";pause -1"
-# output = open("gnu.plot",'w')
-# output.write(cmd_gnu)
-# output.close()
-
-# os.system("gnuplot gnu.plot")
