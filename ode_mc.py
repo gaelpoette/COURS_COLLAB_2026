@@ -35,8 +35,8 @@ if (not(len(list_reac)==len(list_sigr))):
 
 # definition et lecture de la liste des compositions des réactions
 compos=[]
-reactants_of_reation=[]
-lecture_reactions(compos,list_reac,reactants_of_reation)
+reactants_of_reaction=[]
+lecture_reactions(compos,list_reac,reactants_of_reaction)
 
 print("liste des especes")
 print(compos)
@@ -56,15 +56,15 @@ nu={}
 for i in range(len(list_reac)):
     print("\n num de reaction = "+str(i)+"")
     reac = list_reac[i]
-    print(reactants_of_reation[i])
+    print(reactants_of_reaction[i])
     # recuperation du vecteur des reactifs
     print("type de reaction: "+list_type[i]+"")
 
     isnum=0
     if list_type[i] == "binaire":
-          h[i] = [reactants_of_reation[0], reactants_of_reation[1]]
+          h[i] = [reactants_of_reaction[0], reactants_of_reaction[1]]
     elif list_type[i] == "unaire":
-          h[i] = [reactants_of_reation[0]]
+          h[i] = [reactants_of_reaction[0]]
     else:
           print("type de reaction non reconnue")
           exit(2)
@@ -75,7 +75,7 @@ for i in range(len(list_reac)):
     for cg in compos:
         nu[i][cg] = 0.
         num = 0
-        for c in reactants_of_reation:
+        for c in reactants_of_reaction:
           isnum=0
           if list_type[i] == "binaire":
               isnum = (num == 0 or num == 1)
