@@ -13,7 +13,10 @@ import numpy as np
 from fonctions import *
 
 # importation des paramètres
-from param import *
+from fich_cas_test.param import *
+
+nreac = len(list_reac)
+nsigr = len(list_sigr)
 
 
 # On fixe la graine 
@@ -29,34 +32,29 @@ for it in range(Nt):
 
 print("liste des reactions")
 print(list_reac)
-if (not(len(list_reac)==len(list_sigr))):
+if (not(nreac==nsigr)):
   print("ATTENTION! LES LISTES DOIVENT AVOIR LA MEME TAILLE!")
   exit(1)
 
 # definition et lecture de la liste des compositions des réactions
 compos=[]
-reactants_of_reation=[]
-lecture_reactions(compos,list_reac,reactants_of_reation)
-
-print("liste des especes")
-print(compos)
+reactants_of_reaction=[]
+lecture_reactions(compos,list_reac,reactants_of_reaction)
 
 #"conditions initiales en eta codée en dur pour l'instant
 eta={}
-for c in compos:
-    eta[c]=0.
-    if c=="Ar" or c=="e^-":
-      eta[c] = 1. * vol
-	
-print("conditions initiales des espèces")
-print(eta)
+conditions_initiales_eta(compos,eta,vol)
 
 h={}
 nu={}
 for i in range(len(list_reac)):
+    h={}
+nu={}
+for i in range(len(list_reac)):
     print("\n num de reaction = "+str(i)+"")
     reac = list_reac[i]
-    print(reactants_of_reation[i])
+    compos_reac = (reac.split(' '))
+    print(compos_reac)
     # recuperation du vecteur des reactifs
     print("type de reaction: "+list_type[i]+"")
 
@@ -75,7 +73,7 @@ for i in range(len(list_reac)):
     for cg in compos:
         nu[i][cg] = 0.
         num = 0
-        for c in reactants_of_reation:
+        for c in compos_reac:
           isnum=0
           if list_type[i] == "binaire":
               isnum = (num == 0 or num == 1)

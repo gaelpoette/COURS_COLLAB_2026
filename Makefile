@@ -1,12 +1,21 @@
 PYTHON ?= python3
 CAS ?= cas_0
 
-.PHONY: run test clean
+# Liste des cas : tous les dossiers de fich_cas_test qui contiennent un param.py
+LISTE_CAS := $(patsubst fich_cas_test/%/param.py,%,$(wildcard fich_cas_test/*/param.py))
 
-# Lance un cas test (par défaut cas_0 ; autre cas : make run CAS=cas_1)
+.PHONY: run all test clean $(LISTE_CAS)
+
+# make : lance le cas par défaut (cas_0)
+run: $(CAS)
+
+# make <cas> : lance le cas demandé (ex : make cas_Romeo)
 # PYTHONPATH=. permet à ode_mc.py de trouver le param.py du dossier du cas
-run:
-	cd fich_cas_test/$(CAS) && PYTHONPATH=. $(PYTHON) ../../ode_mc.py
+$(LISTE_CAS):
+	cd fich_cas_test/$@ && PYTHONPATH=. $(PYTHON) ../../ode_mc.py
+
+# make all : lance toute la base de non régression (BNR)
+all: test
 
 # Lance les cas tests avec le script BNR.py
 test:
