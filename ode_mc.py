@@ -47,7 +47,7 @@ conditions_initiales_eta(compos,eta,vol)
 
 h={}
 nu={}
-for i in range(nreac):
+for i in range(len(list_reac)):
     print("\n num de reaction = "+str(i)+"")
     reac = list_reac[i]
     print(reactants_of_reaction[i])
