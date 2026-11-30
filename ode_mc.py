@@ -41,18 +41,9 @@ compos=[]
 reactants_of_reaction=[]
 lecture_reactions(compos,list_reac,reactants_of_reaction)
 
-print("liste des especes")
-print(compos)
-
 #"conditions initiales en eta codée en dur pour l'instant
 eta={}
-for c in compos:
-    eta[c]=0.
-    if c=="Ar" or c=="e^-":
-      eta[c] = 1. * vol
-	
-print("conditions initiales des espèces")
-print(eta)
+conditions_initiales_eta(compos,eta,vol)
 
 h={}
 nu={}
@@ -134,7 +125,7 @@ while tps < temps_final:
 
           # section efficace totale
           sig = 0.
-          for i in range(nreac):
+          for i in range(len(list_reac)):
               prod = 1.
               for indice_h in h[i]:
                   prod *= pmc["densities"][indice_h]
