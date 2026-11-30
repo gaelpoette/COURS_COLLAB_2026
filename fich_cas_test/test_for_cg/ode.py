@@ -10,6 +10,9 @@ import random
 # importation des paramètres
 from param import *
 
+from fonctions import *
+
+
 print("liste des reactions")
 print(list_reac)
 if (not(len(list_reac)==len(list_sigr))):
@@ -18,15 +21,19 @@ if (not(len(list_reac)==len(list_sigr))):
 
 # lecture de la liste des list_of_speciesitions des réactions
 list_of_species=[]
-reactants_of_reaction = [[]for i in range(len(list_reac))]
-for i in range(len(list_reac)): 
-  reactants_of_reaction[i]=(list_reac[i].split(' '))
-  for j in range(len(reactants_of_reaction[i])):
-     if not(reactants_of_reaction[i][j] in list_of_species):
-       list_of_species.append(reactants_of_reaction[i][j])
+reactants_of_reaction = []
+list_types = []
+h = {}
+# lecture_reactions(compos,list_reac,reactants_of_reation)
+
+list_of_species,reactants_of_reaction,list_types,h = lecture_reactions(list_reac)
+#Ajouter verif pour stopper le programme si les listes sont vides (un message apparait mais le programme devrait continuer)
 
 print("liste des especes")
 print(list_of_species)
+print(reactants_of_reaction)
+print(list_types)
+print(h)
 
 #"conditions initiales en eta codée en dur pour l'instant
 eta={}
@@ -40,7 +47,9 @@ print(eta)
 
 h={}
 nu={}
-for i in range(len(list_reac)):
+
+def compute_stochiometry(list_reac, reactants_of_reaction, list_type, h, nu) :
+   for i in range(len(list_reac)):
     print("\n num de reaction = "+str(i)+"")
     print(reactants_of_reaction[i])
     # recuperation du vecteur des reactifs
@@ -62,19 +71,21 @@ for i in range(len(list_reac)):
         num = 0
         print(reactant_or_product)
         for c in reactants_of_reaction[i]:
-          isnum=0
-          if list_type[i] == "binaire":
-              isnum = (num == 0 or num == 1)
-          if list_type[i] == "unaire":
-              isnum = (num == 0)
+            isnum=0
+            if list_type[i] == "binaire":
+                isnum = (num == 0 or num == 1)
+            if list_type[i] == "unaire":
+                isnum = (num == 0)
 
-          if c == reactant_or_product and (isnum): #réactions à 2 réactifs
-              nu[i][reactant_or_product] += -1.
-          if c == reactant_or_product and (not isnum): #réactions à 2 réactifs
-              nu[i][reactant_or_product] +=  1.
-          else:
-              nu[i][reactant_or_product] +=  0.
-          num+=1
+            if c == reactant_or_product and (isnum): #réactions à 2 réactifs
+                nu[i][reactant_or_product] += -1.
+            if c == reactant_or_product and (not isnum): #réactions à 2 réactifs
+                nu[i][reactant_or_product] +=  1.
+            else:
+                nu[i][reactant_or_product] +=  0.
+            num+=1
+
+compute_stochiometry(list_reac, reactants_of_reaction, list_type, h, nu)
 
 print("\nles listes de réactifs (h) pour chaque reaction")
 print(h)
