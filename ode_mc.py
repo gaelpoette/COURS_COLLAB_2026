@@ -6,6 +6,8 @@ from string import *
 import os
 import random
 
+#importation des fonctions
+from fonctions import *
 
 # importation des paramètres
 from param import *
@@ -14,6 +16,13 @@ from param import *
 # On fixe la graine 
 random.seed(7)
 
+# initialisation de la liste des temps d'intérêt
+Nt = int(temps_final/dt)
+temps=[]
+t=0.
+for it in range(Nt):
+    temps.append(t)
+    t+=dt
 
 print("liste des reactions")
 print(list_reac)
@@ -21,13 +30,10 @@ if (not(len(list_reac)==len(list_sigr))):
   print("ATTENTION! LES LISTES DOIVENT AVOIR LA MEME TAILLE!")
   exit(1)
 
-# lecture de la liste des compositions des réactions
+# definition et lecture de la liste des compositions des réactions
 compos=[]
-for i in range(len(list_reac)): 
-  compos_reac=(list_reac[i].split(' '))
-  for j in range(len(compos_reac)):
-     if not(compos_reac[j] in compos):
-       compos.append(compos_reac[j])
+compos_reac=[]
+lecture_reactions(compos,list_reac,compos_reac)
 
 print("liste des especes")
 print(compos)

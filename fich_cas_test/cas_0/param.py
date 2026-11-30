@@ -5,12 +5,6 @@ vol = 10.
 # PARAM: construction de la liste des temps d'intérêt
 temps_final = 30
 dt=1
-Nt = int(temps_final/dt)
-temps=[]
-t=0.
-for it in range(Nt):
-    temps.append(t)
-    t+=dt
 
 # PARAM: liste des réactions: codage pour dire e^-+Ar->B+C et B+C->Ar+K+L et e^-+B->C
 list_reac={0 : "e^- Ar B C", 1 : "B C Ar K L", 2 : "e^- B C"}
