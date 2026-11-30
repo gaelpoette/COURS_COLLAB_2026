@@ -11,6 +11,7 @@ def lecture_reactions (list_reac) :
     composition = []
     list_type = []
     h = {}
+    products_of_reac = {}
     compo_reac = [[] for i in range(n)]
     for i in range(n) :
         split = (list_reac[i].split('->'))
@@ -25,6 +26,10 @@ def lecture_reactions (list_reac) :
             list_type.append(len(reactif))
             h[i] = reactif
         product = [p.strip() for p in split[1].split('+')] #Les produits
+        if (len(reactif) == 0) :
+            print("Aucun produit dans la reaction",i)
+        else :
+            products_of_reac[i] = product
         #Séparation des reactifs et produits pour faciliter un changement d'ecriture plus tard 
         for reacts in reactif :
             compo_reac[i].append(reacts)
@@ -35,11 +40,23 @@ def lecture_reactions (list_reac) :
             if (not(prod in composition)) :
                 composition.append(prod)
 
+
+    nu={}
+    for i in range(len(list_reac)):
+        nu[i] = {}
+        for reactant_or_product in composition:
+            nu[i][reactant_or_product] = 0
+        for reactant_or_product in composition:
+            if reactant_or_product in h[i] :
+                nu[i][reactant_or_product] += -1.
+            if reactant_or_product in products_of_reac[i] :
+                nu[i][reactant_or_product] += +1.
+
     print(composition)
     print(compo_reac)
     print(list_type)
     print(h)
-    return composition,compo_reac,list_type,h
+    return composition,compo_reac,h,nu
 
 
 
