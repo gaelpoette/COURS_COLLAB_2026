@@ -48,11 +48,20 @@ print(compos)
 eta={}
 for c in compos:
     eta[c]=0.
-    if c=="Ar" or c=="e^-":
+    if c=="Ar" or c=="e^-" or c=='A':
       eta[c] = 1. * vol
 	
 print("conditions initiales des espèces")
 print(eta)
+
+# Solutions analytiques en eta dans le cas A -> B + C
+ini_A = eta[compos[0]]
+ini_B = eta[compos[1]]
+ini_C = eta[compos[2]]
+
+eta_A = [ini_A]
+eta_B = [ini_B]
+eta_C = [ini_C]
 
 h = {}
 nu = {}
@@ -120,6 +129,13 @@ for c in compos:
 print("\n début du calcul")
 
 while tps < temps_final:
+
+  # Solution analytique dans le cas A -> B + C
+  if ( tps >= 1.0 ) :
+    etaA, etaB, etaC = sol_analytique_unaire(tps, ini_A, ini_B, ini_C, sig_r_0, vol)
+    eta_A.append(etaA)
+    eta_B.append(etaB)
+    eta_C.append(etaC)
 
   dt = temps[it+1]-temps[it]
 
@@ -202,6 +218,8 @@ j = 0
 for c in compos:
     plt.plot(data[:,0], data[:,j+1], label=c)
     j = j+1
+
+# affichage_sol(temps, eta_A, eta_B, eta_C)
 
 plt.xlabel("time")
 plt.ylabel("densities of the species")
