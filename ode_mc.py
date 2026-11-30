@@ -58,7 +58,7 @@ for i in range(len(list_reac)):
     isnum=0
     if list_type[i] == "binaire":
           h[i] = [compos_reac[0], compos_reac[1]]
-    elif list_type[i] == "unaire":
+    elif list_type[i] == "desintegrationre":
           h[i] = [compos_reac[0]]
     else:
           print("type de reaction non reconnue")
@@ -74,7 +74,7 @@ for i in range(len(list_reac)):
           isnum=0
           if list_type[i] == "binaire":
               isnum = (num == 0 or num == 1)
-          if list_type[i] == "unaire":
+          if list_type[i] == "desintegrationre":
               isnum = (num == 0)
           if c == cg and (isnum): #réactions à 2 réactifs
               nu[i][cg] += -1.
@@ -132,7 +132,7 @@ while tps < temps_final:
                   prod *= pmc["densities"][indice_h]
 
               exposant = 1
-              if list_type[i] == "unaire":
+              if list_type[i] == "desintegrationre":
                   exposant = 0
               volr = vol **exposant
               sig+= list_sigr[i] / volr * prod
@@ -165,7 +165,7 @@ while tps < temps_final:
                       prod *= pmc["densities"][indice_h]
 
                   exposant = 1
-                  if list_type[i] == "unaire":
+                  if list_type[i] == "desintegrationre":
                       exposant = 0
                   volr = vol **exposant
                   proba+= list_sigr[i] / volr * prod
