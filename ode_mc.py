@@ -51,6 +51,7 @@ for c in list_of_species:
     eta[c]=0.
     if c=="Ar" or c=="e^-" or c=='A':
       eta[c] = 1. * vol
+conditions_initiales_eta(list_of_species,eta,vol)
 	
 print("conditions initiales des espèces")
 print(eta)
