@@ -6,11 +6,17 @@ from string import *
 import os
 import random
 
+import matplotlib.pyplot as plt
+import numpy as np
+
 #importation des fonctions
 from fonctions import *
 
 # importation des paramètres
-from param import *
+from fich_cas_test.param import *
+
+nreac = len(list_reac)
+nsigr = len(list_sigr)
 
 
 # On fixe la graine 
@@ -32,23 +38,17 @@ if (not(len(list_reac)==len(list_sigr))):
 
 # definition et lecture de la liste des compositions des réactions
 compos=[]
-compos_reac=[]
-lecture_reactions(compos,list_reac,compos_reac)
-
-print("liste des especes")
-print(compos)
+reactants_of_reaction=[]
+lecture_reactions(compos,list_reac,reactants_of_reaction)
 
 #"conditions initiales en eta codée en dur pour l'instant
 eta={}
-for c in compos:
-    eta[c]=0.
-    if c=="Ar" or c=="e^-":
-      eta[c] = 1. * vol
-	
-print("conditions initiales des espèces")
-print(eta)
+conditions_initiales_eta(compos,eta,vol)
 
 h={}
+nu={}
+for i in range(len(list_reac)):
+    h={}
 nu={}
 for i in range(len(list_reac)):
     print("\n num de reaction = "+str(i)+"")
@@ -92,7 +92,7 @@ print("les coefficients stoechiométriques (nu) pour chaque reaction")
 print(nu)
 # population de particules représentant la condition initiale
 PMC=[]
-for nmc in range(Nmc):
+for _ in range(Nmc):
     w=1. / Nmc
     eta_nmc={}
     for c in compos:
@@ -190,18 +190,31 @@ output = open("rez.txt",'w')
 output.write(cmd)
 output.close()
 
-cmd_gnu="set sty da l;set grid; set xl 'time'; set yl 'densities of the species'; plot "
-i=3
-cmd_gnu+="'rez.txt' lt 1 w lp  t '"+str(compos[0])+"'"
+
+data = np.loadtxt("rez.txt")
+j=0
 for c in compos:
-   if not(c==compos[0]):
-     cmd_gnu+=",'' u 1:"+str(i)+" lt "+str(i)+" w lp t '"+str(compos[i-2])+"'"
-     i+=1
+    plt.plot(data[:,0], data[:,j+1], label=c)
+    j=j+1
 
-cmd_gnu+=";pause -1"
-output = open("gnu.plot",'w')
-output.write(cmd_gnu)
-output.close()
+plt.xlabel("time")
+plt.ylabel("densities of the species")
+plt.grid(True)
+plt.legend()
+plt.show()
 
-os.system("gnuplot gnu.plot")
 
+# cmd_gnu="set sty da l;set grid; set xl 'time'; set yl 'densities of the species'; plot "
+# i=3
+# cmd_gnu+="'rez.txt' lt 1 w lp  t '"+str(compos[0])+"'"
+# for c in compos:
+#    if not(c==compos[0]):
+#      cmd_gnu+=",'' u 1:"+str(i)+" lt "+str(i)+" w lp t '"+str(compos[i-2])+"'"
+#      i+=1
+
+# cmd_gnu+=";pause -1"
+# output = open("gnu.plot",'w')
+# output.write(cmd_gnu)
+# output.close()
+
+# os.system("gnuplot gnu.plot")
