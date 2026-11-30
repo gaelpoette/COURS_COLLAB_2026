@@ -2,6 +2,11 @@
 Un petit code de cinétique chimique résolu par méthode MC volontairement imparfait mais que vous allez améliorer
 # COURS_COLLAB_2026
 
+CONSIGNES: 
+- On garde une branche main qui passe la base de test: 
+dans fich_cas_test, 
+lancer python BNR.py
+
 TODO:
 - [Mehdi] les pas de temps etc. dans param.py = bof bof
 - [Lanusan] les len(?): remplacer par une variable qui contient la valeur 
