@@ -38,7 +38,9 @@ if (not(len(list_reac)==len(list_sigr))):
 
 # Définition et lecture de la liste des list_of_speciesitions des réactions
 list_of_species=[]
-reactants_of_reaction=[]
+reactants_of_reaction = []
+h = {}
+# lecture_reactions(compos,list_reac,reactants_of_reation)
 
 list_of_species,reactants_of_reaction,h,nu = lecture_reactions(list_reac)
 
@@ -121,7 +123,7 @@ while tps < temps_final:
               prod *= pmc["densities"][indice_h]
 
           exposant = 1
-          if list_type[i] == "desintegration":
+          if len(h[i]) == 1:
               exposant = 0
           volr = vol **exposant
           sig += list_sigr[i] / volr * prod
@@ -154,7 +156,7 @@ while tps < temps_final:
                     prod *= pmc["densities"][indice_h]
 
                 exposant = 1
-                if list_type[i] == "desintegration":
+                if len(h[i]) == 1:
                     exposant = 0
                 volr = vol**exposant
                 proba += list_sigr[i] / volr * prod
@@ -188,7 +190,7 @@ j = 0
 for c in list_of_species:
     plt.plot(data[:,0], data[:,j+1], label=c)
     if os.path.exists("ref.txt"):
-        plt.plot(data_ref[:,0], data_ref[:,j+1], label=c+"_ref")
+        plt.plot(data_ref[:,0], data_ref[:,j+1], 'o', label=c+"_ref")
     j = j+1
 
 plt.title(title)
