@@ -198,7 +198,7 @@ plt.xlabel("time")
 plt.ylabel("densities of the species")
 plt.grid(True)
 plt.legend()
-plt.show()
+plt.savefig("output.pdf")
 
 
 # cmd_gnu = "set sty da l;set grid; set xl 'time'; set yl 'densities of the species'; plot "
