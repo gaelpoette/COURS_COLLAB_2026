@@ -5,7 +5,6 @@ Un petit code de cinétique chimique résolu par méthode MC volontairement impa
 CONSIGNES: 
 - On garde une branche main qui passe la base de test: 
 dans COURS_COLLAB_2026 
-
 lancer "make test"
 
 TODO:
