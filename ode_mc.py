@@ -32,8 +32,8 @@ for it in range(Nt):
 
 print("liste des reactions")
 print(list_reac)
-if (nreac != nsigr):
-  print("ATTENTION! LES LISTES DOIVENT AVOIR LA MEME TAILLE!")
+if (not(len(list_reac)==len(list_sigr))):
+  print("ATTENTION! LA LISTE DES REACTIFS DOIT AVOIR LA MEME TAILLE QUE LA LISTE DES CONSTANTES!")
   exit(1)
 
 # Définition et lecture de la liste des list_of_speciesitions des réactions
