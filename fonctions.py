@@ -13,18 +13,18 @@ def lecture_reactions (list_reac) :
     for i in range(n) :
         split = (list_reac[i].split('->'))
         if (not(len(split) == 2)) :
-            print("La reaction ",i," n'est pas au format souhaite : R1 + R2 -> P1 + P2")
+            print("La réaction ",i," n'est pas au format souhaité : R1 + R2 -> P1 + P2")
             print("format actuelle :",split,"\n\n")
             return [],[]
         reactif = [r.strip() for r in split[0].split('+')] #Les réactifs
         if (len(reactif) == 0) :
-            print("Aucun réactif dans la reaction",i)
+            print("Aucun réactif dans la réaction",i)
         else :
             list_type.append(len(reactif))
             h[i] = reactif
         product = [p.strip() for p in split[1].split('+')] #Les produits
         if (len(reactif) == 0) :
-            print("Aucun produit dans la reaction",i)
+            print("Aucun produit dans la réaction",i)
         else :
             products_of_reac[i] = product
         #Séparation des reactifs et produits pour faciliter un changement d'ecriture plus tard 

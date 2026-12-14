@@ -4,8 +4,8 @@ Un petit code de cinétique chimique résolu par méthode MC volontairement impa
 
 CONSIGNES: 
 - On garde une branche main qui passe la base de test: 
-dans fich_cas_test, 
-lancer python BNR.py
+dans COURS_COLLAB_2026 
+lancer "make test"
 
 TODO:
 - [Mehdi] les pas de temps etc. dans param.py = bof bof

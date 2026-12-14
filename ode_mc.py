@@ -1,5 +1,8 @@
 #!/usr/bin/python
-# -*- coding: iso-8859-1 -*-
+
+# import sys
+# sys.stdout.reconfigure(encoding='utf-8')
+
 
 from math import *
 from string import *
@@ -30,7 +33,7 @@ for it in range(Nt):
     temps.append(t)
     t += dt
 
-print("liste des reactions")
+print("liste des réactions")
 print(list_reac)
 if (nreac != nsigr):
   print("ATTENTION! LES LISTES DOIVENT AVOIR LA MEME TAILLE!")
@@ -44,7 +47,7 @@ h = {}
 
 list_of_species,reactants_of_reaction,h,nu = lecture_reactions(list_reac)
 
-print("liste des especes")
+print("liste des espèces")
 print(list_of_species)
 
 # Conditions initiales en eta codée en dur pour l'instant
@@ -69,7 +72,7 @@ eta_C = [ini_C]
 
 print("\nles listes de réactifs (h) pour chaque reaction")
 print(h)
-print("les coefficients stoechiométriques (nu) pour chaque reaction")
+print("les coefficients stœchiométriques (nu) pour chaque réaction")
 print(nu)
 # Population de particules représentant la condition initiale
 PMC = []
