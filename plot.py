@@ -16,6 +16,12 @@ if os.path.exists("ref.txt"):
     print("Le fichier ref existe.")
     data_ref = np.loadtxt("ref.txt")
 
+# Comparaison des résultats à la référence
+if os.path.exists("gen_ref.py"):
+    print("generation d'une reference.")
+    os.system("python3 gen_ref.py")
+    data_ref = np.loadtxt("ref.txt")
+
 title = os.path.basename(os.path.abspath(""))
 data = np.loadtxt("rez.txt")
 j = 0
