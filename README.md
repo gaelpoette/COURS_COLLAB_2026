@@ -7,6 +7,9 @@ CONSIGNES:
 dans COURS_COLLAB_2026 
 lancer "make test"
 
+Pour ajouter une reference à un cas de la BNR:
+- écrire le fichier gen_ref.py dans le repertoire du cas
+
 TODO:
 - [Mehdi] les pas de temps etc. dans param.py = bof bof
 - [Lanusan] les len(?): remplacer par une variable qui contient la valeur 
