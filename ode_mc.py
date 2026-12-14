@@ -35,8 +35,8 @@ for it in range(Nt):
 
 print("liste des réactions")
 print(list_reac)
-if (not(len(list_reac)==len(list_sigr))):
-  print("ATTENTION! LA LISTE DES REACTIFS DOIT AVOIR LA MEME TAILLE QUE LA LISTE DES CONSTANTES!")
+if (nreac != nsigr):
+  print("ATTENTION! LES LISTES DOIVENT AVOIR LA MEME TAILLE!")
   exit(1)
 
 # Définition et lecture de la liste des list_of_speciesitions des réactions
@@ -201,4 +201,4 @@ plt.xlabel("time")
 plt.ylabel("densities of the species")
 plt.grid(True)
 plt.legend()
-plt.show()
+plt.savefig("fig.pdf", dpi=300)
