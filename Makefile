@@ -12,8 +12,8 @@ run: $(CAS)
 # make <cas> : lance le cas demandé (ex : make cas_Romeo)
 # PYTHONPATH=. permet à ode_mc.py de trouver le param.py du dossier du cas
 $(LISTE_CAS):
-	@cd fich_cas_test/$@ && PYTHONPATH=. $(PYTHON) ../../ode_mc.py
-
+	@cd fich_cas_test/$@ && PYTHONPATH=. $(PYTHON) ../../ode_mc.py && $(PYTHON) ../../plot.py 
+	
 # make all : lance toute la base de non régression (BNR)
 all: test
 
