@@ -35,8 +35,8 @@ for it in range(Nt):
 
 print("liste des réactions")
 print(list_reac)
-if (nreac != nsigr):
-  print("ATTENTION! LES LISTES DOIVENT AVOIR LA MEME TAILLE!")
+if (not(len(list_reac)==len(list_sigr))):
+  print("ATTENTION! LA LISTE DES REACTIFS DOIT AVOIR LA MEME TAILLE QUE LA LISTE DES CONSTANTES!")
   exit(1)
 
 # Définition et lecture de la liste des list_of_speciesitions des réactions
@@ -202,19 +202,3 @@ plt.ylabel("densities of the species")
 plt.grid(True)
 plt.legend()
 plt.show()
-
-
-# cmd_gnu = "set sty da l;set grid; set xl 'time'; set yl 'densities of the species'; plot "
-# i = 3
-# cmd_gnu += "'rez.txt' lt 1 w lp  t '"+str(list_of_species[0])+"'"
-# for c in list_of_species:
-#    if (c!=list_of_species[0]):
-#      cmd_gnu +=",'' u 1:"+str(i)+" lt "+str(i)+" w lp t '"+str(list_of_species[i-2])+"'"
-#      i +=1
-
-# cmd_gnu += ";pause -1"
-# output = open("gnu.plot",'w')
-# output.write(cmd_gnu)
-# output.close()
-
-# os.system("gnuplot gnu.plot")
